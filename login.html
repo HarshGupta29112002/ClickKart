@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login Page</title>
+  <style>
+    :root {
+      --primary: deepskyblue;
+      --light: lightblue;
+      --text-dark: #333;
+      --text-gray: #555;
+      --error: red;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 15px;
+    }
+
+    .login-container {
+      background: #fff;
+      padding: 35px 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .login-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+      font-size: 26px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text-gray);
+      font-size: 15px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 4px rgba(0, 191, 255, 0.4);
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      background-color: var(--light);
+      color: var(--text-dark);
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color 0.3s;
+    }
+
+    .btn:hover {
+      cursor: pointer;
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    .bottom-text {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .bottom-text a {
+      color: var(--text-dark);
+      text-decoration: none;
+    }
+
+    .bottom-text a:hover {
+      text-decoration: underline;
+    }
+
+    #unError,
+    #pwdError {
+      color: var(--error);
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    #successMsg {
+      color: var(--primary);
+      font-size: 14px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* ========= Responsive ========= */
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 25px 18px;
+      }
+
+      .login-container h2 {
+        font-size: 22px;
+      }
+
+      .btn {
+        font-size: 15px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-container">
+    <h2>Login</h2>
+    <form action="" id="login">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter your username" required>
+        <p id="unError"></p>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        <p id="pwdError"></p>
+      </div>
+      <div class="button-group">
+        <button class="btn" type="submit">Login</button>
+        <a class="btn" href="./register.html">Register</a>
+      </div>
+      <p id="successMsg"></p>
+    </form>
+  </div>
+
+  <script>
+    let login = document.getElementById("login")
+    let un = document.getElementById("username")
+    let pwd = document.getElementById("password")
+
+    let unError = document.getElementById("unError")
+    let pwdError = document.getElementById("pwdError")
+
+    let successMsg = document.getElementById("successMsg")
+
+    const verify_id = localStorage.getItem("user");
+    const user = JSON.parse(verify_id);
+
+    un.addEventListener("change", (e) => {
+      e.preventDefault();
+      let unObj = {
+        userName: e.target.value
+      }
+      if (verify_id) {
+        let match = user.find((u) => u.userName === unObj.userName);
+        unError.textContent = match ? "" : "*Invalid username";
+      }
+    });
+
+    pwd.addEventListener("change", (e) => {
+      e.preventDefault();
+      let pwdObj = {
+        password: e.target.value
+      }
+      if (verify_id) {
+        let match = user.find((u) => u.password === pwdObj.password);
+        pwdError.textContent = match ? "" : "*Invalid password";
+      }
+    });
+
+    login.addEventListener("submit", (e) => {
+      e.preventDefault()
+      let userobj = {
+        userName: un.value,
+        password: pwd.value
+      };
+      if (verify_id) {
+        let match = user.find((u) => u.userName === userobj.userName && u.password === userobj.password);
+        if (match) {
+          successMsg.textContent = "Logged in successfully ✅"
+          localStorage.setItem("userName", userobj.userName)
+          window.location.href = "home.html";
+        }
+      } else {
+        successMsg.textContent = "User not registered!";
+      }
+    });
+  </script>
+</body>
+
+</html>

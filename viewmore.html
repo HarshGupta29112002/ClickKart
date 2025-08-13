@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        nav {
+            background-color: #ffffff;
+            color: rgb(0, 0, 0);
+            padding: 20px 20px 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            width: 20%;
+            font-size: 1.9rem;
+            font-weight: bolder;
+            color: rgb(0, 102, 255);
+        }
+
+        #search_container {
+            width: 70%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.1rem;
+        }
+
+        #search_input {
+            background-color: rgba(225, 225, 224, 0.6);
+            padding: 10px 15px;
+            width: 100%;
+            max-width: 650px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            font-size: 13.6px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        #search_input:focus {
+            border-color: deepskyblue;
+            box-shadow: 0 0 0 1.5px lightblue;
+        }
+
+        .right-icons {
+            width: 30%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15%;
+        }
+
+        .login_btn button {
+            color: black;
+            font-size: 1rem;
+            background-color: lightblue;
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            font-weight: lighter;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .login_btn button:hover {
+            cursor: pointer;
+            background-color: deepskyblue;
+            transform: scale(1.02);
+        }
+
+        .user-icon {
+            font-size: 1.2rem;
+            padding: 5px 10px;
+            border: 1px solid black;
+            border-radius: 50%;
+            text-decoration: none;
+        }
+
+        #cnt {
+            height: fit-content;
+            width: 100%;
+
+        }
+
+        .new_cnt {
+            height: fit-content;
+            width: 50%;
+            margin: 40px auto;
+            display: flex;
+            gap: 30px;
+            padding: 20px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+
+        .img_cnt {
+            flex: 1;
+        }
+
+        .img_cnt img {
+            height: 100%;
+            width: 100%;
+        }
+
+        .img_cnt img:hover {
+            cursor: pointer;
+            transform: scale(1.05);
+        }
+
+        .detail_cnt {
+            text-align: left;
+            flex: 2;
+        }
+
+        .detail_cnt p {
+            margin: 8px 0;
+            font-size: 17px;
+        }
+
+        .rating {
+            background-color: rgb(60, 153, 26);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 5px;
+            display: inline-block;
+            font-size: 14px;
+            margin: 10px 0 10px 40px;
+        }
+
+        .price{
+            font-weight:900;
+        }
+
+        .stock {
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background-color: lightblue;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: background-color 0.1s, transform 0.1s;
+        }
+
+        .btn:hover {
+            cursor: pointer;
+            background-color: deepskyblue;
+            transform: scale(1.05);
+        }
+
+        .title {
+            text-align: left;
+        }
+
+        .menu-icon {
+            display: none;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 80%;
+        }
+
+        @media (max-width: 768px) {
+            .new_cnt {
+                width: 80%;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .detail_cnt p {
+                font-size: 13px;
+            }
+
+            .title {
+                font-size: 15px;
+            }
+
+            .img_cnt img {
+                max-height: 200px;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 12px;
+            }
+
+            .menu-icon {
+                display: block;
+                font-size: 26px;
+                cursor: pointer;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+                padding: 15px;
+                background-color: white;
+                border-top: 1px solid #ccc;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            #search_container,
+            .right-icons {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <center>
+        <nav>
+            <div class="logo">ClickKart</div>
+
+            <div class="menu-icon" id="menu-icon">&#9776;</div>
+
+            <div class="nav-links" id="nav-links">
+
+                <div id="search_container">
+                    <input list="allProduct" id="search_input" type="text"
+                        placeholder="🔍 Search for products, brands and more" />
+                    <datalist id="allProduct"></datalist>
+                </div>
+
+                <div class="right-icons">
+                    <a href="./login.html" class="login_btn"><button id="login_btn">Login</button></a>
+                    <a href="#" class="user-icon" id="user-icon"><i class="fa-solid fa-user"></i></a>
+                </div>
+
+            </div>
+
+        </nav>
+        <div id="cnt">
+            <h3>
+                Loading.......
+            </h3>
+        </div>
+    </center>
+    <script>
+        let data = {};
+        async function fetchData() {
+            const id = localStorage.getItem("ProductId")
+
+            if (!id) {
+                document.getElementById("cnt").textContent = "Product not found";
+                return;
+            }
+
+            try {
+                let res = await fetch("https://fakestoreapi.com/products/" + id)
+                data = await res.json()
+
+                let cnt = document.getElementById("cnt") // to display Loading.......
+                cnt.innerHTML = "";
+
+                let new_cnt = document.createElement("div")
+                new_cnt.setAttribute("class", "new_cnt")
+
+                let img_cnt = document.createElement("div")
+                img_cnt.className = "img_cnt"
+                let image = document.createElement("img")
+                image.src = data.image
+                img_cnt.appendChild(image)
+                new_cnt.appendChild(img_cnt)
+
+                let detail_cnt = document.createElement("div")
+                detail_cnt.className = "detail_cnt"
+
+                let title = document.createElement("h1")
+                title.textContent = data.title
+                title.className = "title"
+                detail_cnt.appendChild(title)
+
+                let desc = document.createElement("p")
+                desc.textContent = data.description
+                detail_cnt.appendChild(desc)
+
+                let price = document.createElement("span");
+                price.className = "price";
+                price.innerHTML = `<b> $  ${data.price} </b>`
+                detail_cnt.appendChild(price);
+
+                let rating = document.createElement("span")
+                rating.className = "rating";
+                rating.textContent = data.rating.rate + " ★";
+                detail_cnt.appendChild(rating);
+
+                let stock = document.createElement("p")
+                stock.className = "stock"
+                stock.textContent = "stock -- " + data.rating.count
+                detail_cnt.appendChild(stock)
+
+                let addCartBtn = document.createElement("button")
+                addCartBtn.className = "btn"
+                addCartBtn.setAttribute("id", "btn")
+                addCartBtn.textContent = "Add to cart"
+
+                detail_cnt.appendChild(addCartBtn)
+
+                new_cnt.appendChild(detail_cnt)
+
+                cnt.appendChild(new_cnt)
+
+
+                let btn = document.getElementById("btn")
+                btn.addEventListener("click", () => {
+
+                    let cartData = JSON.parse(localStorage.getItem("data")) || []
+                    console.log(cartData)
+                    let result = cartData.find((val) => val.id == data.id)
+                    if (result) {
+                        alert("Already in cart done")
+                        window.location.href = "cart.html"
+                    }
+                    else {
+                        cartData.push(data)
+                        localStorage.setItem("data", JSON.stringify(cartData))
+                        alert("Already in cart yes")
+                        window.location.href = "cart.html"
+                    }
+                })
+
+            }
+            catch (error) {
+                console.log(error)
+                document.getElementById("cnt").textContent = "Something went wrong when loading the product."
+            }
+        }
+        fetchData()
+
+        document.getElementById("menu-icon").addEventListener("click", () => {
+            document.getElementById("nav-links").classList.toggle("show");
+        });
+
+    </script>
+    <script type="module">
+        import { updateNavbar } from "./navbar.js";
+        updateNavbar();
+    </script>
+</body>
+
+</html>

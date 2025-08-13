@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register Page</title>
+  <style>
+    :root {
+      --primary: deepskyblue;
+      --light: lightblue;
+      --text-dark: #333;
+      --text-gray: #555;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 15px;
+    }
+
+    .register-container {
+      background: #fff;
+      padding: 35px 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 450px;
+    }
+
+    .register-container h2 {
+      text-align: center;
+      margin-bottom: 22px;
+      color: var(--text-dark);
+      font-size: 26px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text-gray);
+      font-size: 15px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 4px rgba(0, 191, 255, 0.4);
+    }
+
+    .register-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--light);
+      color: var(--text-dark);
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .register-btn:hover {
+      cursor: pointer;
+      background-color: var(--primary);
+      color: #fff;
+      transform: scale(1.02);
+    }
+
+    .bottom-text {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .bottom-text a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .bottom-text a:hover {
+      text-decoration: underline;
+    }
+
+    /* =========== Responsive Design =========== */
+
+    @media (max-width: 768px) {
+      .register-container {
+        padding: 28px 20px;
+      }
+      .register-container h2 {
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .register-container {
+        padding: 25px 15px;
+      }
+
+      .register-container h2 {
+        font-size: 22px;
+      }
+
+      .form-group label {
+        font-size: 14px;
+      }
+
+      .form-group input {
+        font-size: 14px;
+        padding: 8px;
+      }
+
+      .register-btn {
+        font-size: 15px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="register-container">
+    <h2>Create Account</h2>
+    <form action="" id="registration" >
+      <div class="form-group">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" name="fullname" placeholder="Your full name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Choose a username" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Create a password" required>
+      </div>
+      <button class="register-btn" type="submit">Register</button>
+    </form>
+    <div class="bottom-text">
+      Already have an account? <a href="./login.html">Login here</a>
+    </div>
+  </div>
+
+  <script>
+    let registration = document.getElementById("registration")
+    let un  = document.getElementById("username")
+    let pwd = document.getElementById("password")
+
+    registration.addEventListener("submit", (e)=>{
+        e.preventDefault();
+        let userobj = {
+            userName : un.value,
+            password: pwd.value
+        }
+        let userArray = JSON.parse(localStorage.getItem("user")) || []
+        userArray.push(userobj)
+        localStorage.setItem("user", JSON.stringify(userArray))
+        alert("Registered Successfully")
+        window.location.href = "./login.html";
+    })
+  </script>
+
+</body>
+</html>
